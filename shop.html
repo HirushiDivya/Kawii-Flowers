@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Collections | Kawaii Flower & Gift</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Sacramento&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-pink: #ffb7b2;
+            --soft-rose: #ffdac1;
+            --accent-red: #ff6b6b;
+            --dark-text: #4a4a4a;
+            --white: #ffffff;
+            --light-bg: #fff5f5;
+            --star-gold: #ffc107;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            color: var(--dark-text);
+            background-color: #fcfcfc;
+            padding-top: 100px;
+            /* Header එකට ඉඩ තැබීමට */
+        }
+
+        /* Header Style (Home page එකට සමානයි) */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 10%;
+        }
+
+        .logo {
+            font-family: 'Sacramento', cursive;
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--accent-red);
+            text-decoration: none;
+        }
+
+        .back-home {
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 600;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-home:hover {
+            color: var(--accent-red);
+        }
+
+        /* Page Content CONTAINER */
+        .shop-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: var(--dark-text);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        /* Advanced Grid Area */
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            transition: 0.3s ease;
+            border: 1px solid #f0f0f0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .image-container {
+            position: relative;
+            overflow: hidden;
+            height: 300px;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s ease;
+        }
+
+        .product-card:hover .image-container img {
+            transform: scale(1.06);
+        }
+
+        /* Badge for stock or popular */
+        .badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--accent-red);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .product-details {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-details h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        /* STAR RATINGS STYLING */
+        .rating-box {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .stars {
+            color: var(--star-gold);
+            font-size: 14px;
+        }
+
+        .review-count {
+            color: #888;
+            font-size: 13px;
+        }
+
+        .product-info-text {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        /* Price & Action Button Row */
+        .price-action-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            /* පහළටම තල්ලු කිරීමට */
+            padding-top: 15px;
+            border-top: 1px solid #f5f5f5;
+        }
+
+        .shop-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent-red);
+        }
+
+        .order-btn {
+            background-color: var(--light-bg);
+            color: var(--accent-red);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: 0.3s;
+            font-size: 16px;
+        }
+
+        .order-btn:hover {
+            background-color: var(--accent-red);
+            color: var(--white);
+            transform: rotate(360deg);
+        }
+
+
+
+        
+
+
+
+
+
+
+/* --- SINGLE LINE FILTER PANEL CSS --- */
+        .filter-panel.single-line-panel {
+            background: var(--white);
+            padding: 15px 25px;
+            border-radius: 30px; /* වඩාත් premium පෙනුමකට රවුම් හැඩයක් */
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            border: 1px solid #f0f0f0;
+            margin-bottom: 45px;
+            
+            /* මූලද්‍රව්‍ය 3ම එකම පේළියට ගැනීමට */
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 45px; /* ඔක්කොම එකම උසකින් තැබීමට */
+        }
+
+        /* 1. Search Box Width */
+        .search-group {
+            flex: 1.5; 
+            min-width: 200px;
+        }
+
+        .search-box-container {
+            position: relative;
+            width: 100%;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+        }
+
+        #search-input {
+            width: 100%;
+            padding: 10px 12px 10px 40px;
+            border: 1px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+            background: #fff;
+        }
+
+        /* 2. Category Dropdown Width */
+        .category-group {
+            flex: 1;
+            min-width: 160px;
+        }
+
+        #category-select {
+            padding: 10px 12px;
+            border: 1px solid #e0e0e0;
+            border-radius: 25px; /* Search bar එකට ගැලපෙන්න රවුම් කලා */
+            outline: none;
+            font-size: 14px;
+            background: #fff;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+            text-align-last: center;
+        }
+
+        /* 3. Slider Container Width */
+        .slider-group {
+            flex: 1.2;
+            min-width: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 600;
+            color: #666;
+            padding: 0 4px;
+        }
+
+        #price-display {
+            color: var(--accent-red);
+        }
+
+        #price-range {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 5px;
+            background: #e8e8e8;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        #price-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--accent-red);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        #price-range::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        /* බ්ලොග් එක focus වන විට border එක වෙනස් වීම */
+        #search-input:focus, #category-select:focus {
+            border-color: var(--primary-pink);
+        }
+
+        /* --- RESPONSIVE MEDIA QUERY (Mobile ෆෝන්ස් සඳහා) --- */
+        @media (max-width: 768px) {
+            .filter-panel.single-line-panel {
+                flex-direction: column; /* මොබයිල් වලදී එකක් යටට එකක් එයි */
+                border-radius: 16px;
+                padding: 20px;
+                height: auto;
+            }
+            .control-group {
+                width: 100%;
+                height: auto;
+            }
+        }
+
+         
+
+        /* Smooth Hide/Show Effect */
+        .product-card {
+            transition: transform 0.4s ease, opacity 0.4s ease;
+        }
+
+        .product-card.hide {
+            opacity: 0;
+            transform: scale(0.8);
+            display: none;
+        }
+
+        footer {
+            background-color: #333;
+            color: var(--white);
+            text-align: center;
+            padding: 25px;
+            font-size: 14px;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">Kawaii Flower & Gift</a>
+            <a href="index.html" class="back-home"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        </nav>
+    </header>
+
+
+    <main class="shop-container">
+        <div class="page-header">
+            <h1>Our Full Flower Catalog</h1>
+            <p>Handpicked fresh bouquets with real customer ratings</p>
+        </div>
+
+        <!-- ONE-LINE FILTER PANEL START -->
+    <div class="filter-panel single-line-panel">
+        
+        <!-- 1. Search Input Container -->
+        <div class="control-group search-group">
+            <div class="search-box-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="search-input" placeholder="Search bouquet...">
+            </div>
+        </div>
+
+        <!-- 2. Category Select Dropdown -->
+        <div class="control-group category-group">
+            <select id="category-select">
+                <option value="all">All Categories</option>
+                <option value="birthdays">Birthdays</option>
+                <option value="anniversaries">Anniversaries</option>
+                <option value="openings">Grand Openings</option>
+            </select>
+        </div>
+
+        <!-- 3. Price Range Slider -->
+        <div class="control-group slider-group">
+            <div class="slider-labels">
+                <span>Max:</span>
+                <span id="price-display">RM 300</span>
+            </div>
+            <input type="range" id="price-range" min="50" max="300" value="300" step="5">
+        </div>
+
+    </div>
+    <!-- ONE-LINE FILTER PANEL END -->
+        <div class="shop-grid">
+
+    <div class="product-card" data-category="anniversaries" data-price="120.00">
+        <div class="image-container">
+            <span class="badge">Best Seller</span>
+            <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?q=80&w=600" alt="Blush Romance">
+        </div>
+        <div class="product-details">
+            <h3>Blush Romance Bouquet</h3>
+            <div class="rating-box">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <span class="review-count">(24 reviews)</span>
+            </div>
+            <p class="product-info-text">Premium pink roses curated lovingly with seasonal baby's breath fillers.</p>
+            <div class="price-action-row">
+                <span class="shop-price">RM 120.00</span>
+                <a href="https://wa.me/60105305554" target="_blank" class="order-btn" title="Order via WhatsApp"><i class="fas fa-shopping-bag"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-card" data-category="anniversaries" data-price="185.00">
+        <div class="image-container">
+            <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?q=80&w=600" alt="Crimson Passion">
+        </div>
+        <div class="product-details">
+            <h3>Crimson Passion Red Roses</h3>
+            <div class="rating-box">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <span class="review-count">(42 reviews)</span>
+            </div>
+            <p class="product-info-text">A timeless statement of deep love featuring 24 premium graded local dark red roses.</p>
+            <div class="price-action-row">
+                <span class="shop-price">RM 185.00</span>
+                <a href="https://wa.me/60105305554" target="_blank" class="order-btn" title="Order via WhatsApp"><i class="fas fa-shopping-bag"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-card" data-category="anniversaries" data-price="145.00">
+        <div class="image-container">
+            <img src="https://tse1.mm.bing.net/th/id/OIP.1NpRPokrW9JaiaR4R6IwfgHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="White Elegance">
+        </div>
+        <div class="product-details">
+            <h3>White Elegance Lily Bouquet</h3>
+            <div class="rating-box">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                </div>
+                <span class="review-count">(15 reviews)</span>
+            </div>
+            <p class="product-info-text">Pure white oriental lilies paired elegantly with fresh eucalyptus leaves.</p>
+            <div class="price-action-row">
+                <span class="shop-price">RM 145.00</span>
+                <a href="https://wa.me/60105305554" target="_blank" class="order-btn" title="Order via WhatsApp"><i class="fas fa-shopping-bag"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-card" data-category="anniversaries" data-price="210.00">
+        <div class="image-container">
+            <span class="badge">Luxury</span>
+            <img src="https://labellarosaflowers.com/cdn/shop/products/5FD9DB27-7332-4EDF-8094-88048F89E29E.jpg?v=1652296238&width=1445" alt="Eternal Grace">
+        </div>
+        <div class="product-details">
+            <h3>Eternal Grace Mixed Deluxe</h3>
+            <div class="rating-box">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                </div>
+                <span class="review-count">(19 reviews)</span>
+            </div>
+            <p class="product-info-text">A luxurious pastel arrangement of imported hydrangeas, roses, and lisianthus.</p>
+            <div class="price-action-row">
+                <span class="shop-price">RM 210.00</span>
+                <a href="https://wa.me/60105305554" target="_blank" class="order-btn" title="Order via WhatsApp"><i class="fas fa-shopping-bag"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-card" data-category="anniversaries" data-price="135.00">
+        <div class="image-container">
+            <img src="https://th.bing.com/th/id/R.64ab3d4ef1e9120797ee76f57023484d?rik=uzNDUt4%2bcGFQpQ&riu=http%3a%2f%2fwww.kensingtonflowers.co.uk%2fwp-content%2fuploads%2f2016%2f02%2fRose-bouquet-1-e1461861884828.jpg&ehk=qbmoIvHeklUOiOcimViBQaIF0C%2f2q2nK%2bp2w1V325kY%3d&risl=&pid=ImgRaw&r=0" alt="Sweet Devotion">
+        </div>
+        <div class="product-details">
+            <h3>Sweet Devotion Carnations</h3>
+            <div class="rating-box">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                </div>
+                <span class="review-count">(8 reviews)</span>
+            </div>
+            <p class="product-info-text">Soft pink and magenta carnations bundled tightly in aesthetic grid craft paper wraps.</p>
+            <div class="price-action-row">
+                <span class="shop-price">RM 135.00</span>
+                <a href="https://wa.me/60105305554" target="_blank" class="order-btn" title="Order via WhatsApp"><i class="fas fa-shopping-bag"></i></a>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="product-card" data-category="birthdays" data-price="95.00">
+        <div class="image-container">
+            <img src="https://images.unsplash.com/photo-1591886960571-74d43a9d4166?q=80&w=600" alt="Sunflower Sunshine">
+        </div>
+        <div class="product-details">
+            <h3>Sunshine Sunflower Box</h3>
+            <div class="rating-box">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                </div>
+                <span class="review-count">(18 reviews)</span>
+            </div>
+            <p class="product-info-text">Bright and vibrant premium grade sunflowers arranged in a minimalist box.</p>
+            <div class="price-action-row">
+                <span class="shop-price">RM 95.00</span>
+                <a href="https://wa.me/60105305554" target="_blank" class="order-btn" title="Order via WhatsApp"><i class="fas fa-shopping-bag"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-card" data-category="birthdays" data-price="160.00">
+        <div class="image-container">
+            <img src="https://images.unsplash.com/photo-1533616688419-b7a585564566?q=80&w=600" alt="Pastel Tulip Dream">
+        </div>
+        <div class="product-details">
+            <h3>Pastel Tulip Dream</h3>
+            <div class="rating-box">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <span class="review-count">(31 reviews)</span>
+            </div>
+            <p class="product-info-text">Imported soft pastel tulips wrapped in premium Korean style paper sheets.</p>
+            <div class="price-action-row">
+                <span class="shop-price">RM 160.00</span>
+                <a href="https://wa.me/60105305554" target="_blank" class="order-btn" title="Order via WhatsApp"><i class="fas fa-shopping-bag"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-card" data-category="birthdays" data-price="75.00">
+        <div class="image-container">
+            <span class="badge">Budget Pick</span>
+            <img src="https://images.unsplash.com/photo-1520763185298-1b434c919102?q=80&w=600" alt="Daisy Delight">
+        </div>
+        <div class="product-details">
+            <h3>Daisy Delight Hand Bouquet</h3>
+            <div class="rating-box">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                </div>
+                <span class="review-count">(22 reviews)</span>
+            </div>
+            <p class="product-info-text">Cheerful and fresh white daisies curated specially to light up their special day.</p>
+            <div class="price-action-row">
+                <span class="shop-price">RM 75.00</span>
+                <a href="https://wa.me/60105305554" target="_blank" class="order-btn" title="Order via WhatsApp"><i class="fas fa-shopping-bag"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-card" data-category="birthdays" data-price="110.00">
+        <div class="image-container">
+            <img src="https://th.bing.com/th/id/OIP.gZ3z675twtkqPXi30QfwLgHaEo?w=294&h=183&c=7&r=0&o=7&pid=1.7&rm=3" alt="Vibrant Field">
+        </div>
+        <div class="product-details">
+            <h3>Vibrant Wildflower Fusion</h3>
+            <div class="rating-box">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                </div>
+                <span class="review-count">(14 reviews)</span>
+            </div>
+            <p class="product-info-text">A playful and colourful dynamic blend of seasonal multi-coloured garden blooms.</p>
+            <div class="price-action-row">
+                <span class="shop-price">RM 110.00</span>
+                <a href="https://wa.me/60105305554" target="_blank" class="order-btn" title="Order via WhatsApp"><i class="fas fa-shopping-bag"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-card" data-category="birthdays" data-price="140.00">
+        <div class="image-container">
+            <img src="https://tse4.mm.bing.net/th/id/OIP.7S98ioyS2MNDJwPwSCkbMwHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Golden Hour Gerberas">
+        </div>
+        <div class="product-details">
+            <h3>Golden Hour Gerberas</h3>
+            <div class="rating-box">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <span class="review-count">(27 reviews)</span>
+            </div>
+            <p class="product-info-text">Bright orange and yellow gerbera daisies grouped with minimalist jute mesh wrapping.</p>
+            <div class="price-action-row">
+                <span class="shop-price">RM 140.00</span>
+                <a href="https://wa.me/60105305554" target="_blank" class="order-btn" title="Order via WhatsApp"><i class="fas fa-shopping-bag"></i></a>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="product-card" data-category="openings" data-price="250.00">
+        <div class="image-container">
+            <span class="badge">Premium</span>
+            <img src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?q=80&w=600" alt="Grand Opening Stand">
+        </div>
+        <div class="product-details">
+            <h3>Majestic Congratulatory Stand</h3>
+            <div class="rating-box">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                </div>
+                <span class="review-count">(12 reviews)</span>
+            </div>
+            <p class="product-info-text">Multi-tiered elegant grand opening stand to celebrate success and wealth.</p>
+            <div class="price-action-row">
+                <span class="shop-price">RM 250.00</span>
+                <a href="https://wa.me/60105305554" target="_blank" class="order-btn" title="Order via WhatsApp"><i class="fas fa-shopping-bag"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-card" data-category="openings" data-price="280.00">
+        <div class="image-container">
+            <span class="badge">New Arrival</span>
+            <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=600" alt="Prosperity Stand">
+        </div>
+        <div class="product-details">
+            <h3>Prosperity Bamboo & Lily Stand</h3>
+            <div class="rating-box">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <span class="review-count">(9 reviews)</span>
+            </div>
+            <p class="product-info-text">Tall grand stand combining vibrant yellow lilies, birds of paradise, and lucky bamboo rods.</p>
+            <div class="price-action-row">
+                <span class="shop-price">RM 280.00</span>
+                <a href="https://wa.me/60105305554" target="_blank" class="order-btn" title="Order via WhatsApp"><i class="fas fa-shopping-bag"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-card" data-category="openings" data-price="195.00">
+        <div class="image-container">
+            <img src="https://images.unsplash.com/photo-1508784411316-02b8cd4d3a3a?q=80&w=600" alt="Abundance Box">
+        </div>
+        <div class="product-details">
+            <h3>Abundance Floral Table Box</h3>
+            <div class="rating-box">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                </div>
+                <span class="review-count">(16 reviews)</span>
+            </div>
+            <p class="product-info-text">A wide wooden reception box filled with premium red anthuriums and gold-sprayed ferns.</p>
+            <div class="price-action-row">
+                <span class="shop-price">RM 195.00</span>
+                <a href="https://wa.me/60105305554" target="_blank" class="order-btn" title="Order via WhatsApp"><i class="fas fa-shopping-bag"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-card" data-category="openings" data-price="295.00">
+        <div class="image-container">
+            <span class="badge">Luxury</span>
+            <img src="data:image/webp;base64,UklGRhI4AABXRUJQVlA4IAY4AACwwwCdASokAcIAPpE4lEgloyIjtZnceLASCWoAw6P70h/geb5yL3FfBvKfI7cR/2fM/e7/7frO/qX+r9g39fvPf9fHmY/db1g/Tb/g/UX/y3U++hJ5eftE/u/6X2DH8rP3vhH5ivq/8VxTojvhPnM/s/An5v6hHuDz44UfZP8n0Gvfv8X6F35PnH/B+oL5n9/b617An6t9YX/b8jH7L/xPYN8u3//+5793//t7vP7mrWpqCsuTj9anETiIzktNl4yFv7uxD6MdaN25rW5me67L5vBtWFmM1FBxfSD6y8erZ8W/S8H33X+bEvSPP4TjNm/FoBC9fJysqQsv5wNTcx3S8vyluXrCW5NISp+Dy9crT8I3BJVq0dFvYCHDEQQdzTx7Sh0vBhUh/U3J9Cr6KbfloQCllzYkb+8RrGt9zGQATHSbCxO3QhkGt01jsnRn4nPLgRGbGXHNqZzOUQ+jaHi1MiUzmtgWS1MZJYUGzO+j2UW9KlCrrYAxNM9GmPkBeix2olChKP3yZtZNoQfHQLzaSelZ1hdG/eWrnBZ780WaTSbcrSNASChT6i7I453NLv6VS4ZJcR5Mj24xSdlElDIZUlT9LYjAYnSVB3ZPNqvNdTAmlRCQVEiKNEhkYwYaQss59/w3fkxwscjixxVfnJX08ncwv+D+6v9mIuyvH3PocdkOHAulfNyBZeOWEzTPUOZcnzTJ/12OpPks9ORFEelO9CnWoA1o7+6cov7JqGQcuaOmjnVAlX08YtdpLPgqY9lwOSy5BOs4r7dYJVKWKz//PGKJkaXg9zJli1fPxLZA4eO+XuvCrB0xGkVjRSwPQHOYlQYKJ1D8JwLYK2EHS6ILEf1iZrU2vhzccTpCRIYYH4P+26Y4rqlWbVtgouB0O2vaDwxnN/X1Wv/rbe7iAK/lsycBOn1QOEdfXxSQY0Lvgok7qiTrcQxnNcUJioX62R3tTX1IdV4CvjzIiTaUqEwVdgRzPiRzeL/ctKn2yJWtkXTpyV6TosevZU7ZWb2AyrgAjN4QvPYDlU1QR0/pdBuhe/4JS5j5tn2btq+tG4YoRbNzQKN5DpzfVsqPrGzH8923kLV+eCJvdOyF9Iv5F+VHKFyovTe+cpHEgGuYPlRWeHh/iTsLWnxIRqfX4hoBiVPcQpaMTUs6SkPzG55r0eNzci5+N0HaiKXwBjOP1d5VXijoKiTd1TwCNJQS9BiESuKVcXfgiGwaEqjAf1xgzqEtJvkJ8sLi6wxYt8qyemx55F/RFZZ/oaww8p1ir6f6H5FTnhS2LxqhoA1bqfoitiMYN6wtZKX/AqtKGVA4wuv5tV1wg/Vjy/7Ya/ieF0bYfKqR/+oKDJ63Q5j0aWDIAjBN7KhX4j+NbLgNuMVpWiBcWMFjDUCJkPKeHHAN6vAY2QIEmG3/IsRdiHcA9+D0c3dHiz2O1qSODfueEV5c0stY4ZY3zDujQE+50FXRjTPBwnZi/wU9mnRXBFsisC33kaisjraega1gn8BVCdOKrwnbzgn0S8v0z6uinGgYWyrpvN69Xfj/3i+vrjrr2W1w+JTN/q4wKGotTn6p/MXVHqdgJzvzzI2oeaTikP+AOiwF4tRpCVDiLSFhHrQZ8QT1vGSqjcpAkQeFxVHRKOYrtxCr9RbfHa7FpP6VI9rhbizB15cUcsqpf+6XB95DTqtnOROlDo5NF7NlNTE88j8cwY5+ZW/ranVbT/UeKcVRiPYhVdkvfLu69B8+hHrfXHXFIN0Pru79UiLfPvgiFtzLAV15eQReHIjjBiqPsWFS9e6axkEs7tiPEbm44loZSQNDF87+BVxHScJn9dm+FGq9s7qBHXQDow/xmq516+9ZXg6AUbdf9aOgHXqXyYSQLo2205unPPnLWK6rud/zosa0eXY4A91yFIBMmlx7T2wWNNGj5Vv/PCVoAAOKL7MH/Ngt3v7tomsy/yFY78pj/4bOVITDb2puS6yvYRaArk/k0gjnUGoUOWNSyzHYzma1LmIu3TpyQxjY7yb202NxujoJGGmJ6zBwnGq9sbowfLNdRIZab0JcJwO1wIRTuv2OnwkKw2F1/rMK00lJyazUKu9QERfBBJ7U9FUnAAD+7FooZESgEw6b4UQjAJ0D5AZe8ECceGp+/KtIpqgoOuMsTWkAikWA0R4nwDw+bfx2t+qdU1koIaRUed9iH46Red5ma1eL/wv//6m1ixXKOMh1AlvAGsWwfQdesju9v04UO03wYDCUEB2REcy17d74P3DuGbKDJD7iOcrEzrtPxXDHfAWz2rWAeZtJ4CzyHvi3BNnisS0Tg+RnX9VaqX7xRMnB9Kqehpm0o7h0p9OzUSiQ++y5gIr2cIomQd52zHhXNBWSThFSPcNdoVdKw1CzCGB0pNmaqyundt/5Ha3z7PkztEN/zSoHIqa46nEDXAbKURkuws2wRbrc6VNen9jH5JpObA5j8Y8cJyzVOVQJL+xhzeLXDwR26BialQ1akMUw4G3+t9m5uCqxn3pjwOx5HYvloZ+n1vg3HHqHa38x4vSasGCr/wsZ7nwCcqNs6jkx+eWQPPlq7m1PXs/lo6eUnYAnc8d0u5QJagCH3SNcZDHoWQiPBaBZDzeFnquiZDD3qlSmbzY2S+MtuEHU+QZy1Zk6n9v4OB26IFSrvAyGqkel6qCA3p384YMWvnDsET/kBZOfEKMK6tN9Vsuuu+9Lg8DpaA6F6u/kT7XqDRPdAb+TzzdSxMI3O6PdP1l1LVOulVT08RNlnvYLczi7R+2S/8BYO7UCXudLZBjaOqteR8LqYY/BKMFei7bPBkRtd6/L/hnbIbAB/p1Seu9oX+dQFsjXIyasXkDgwj00NelVfx+qofgCyEGGgW1btcyYWkCGXmEniAFaB0u1EX05K84AFGYG6RPYqLQh0v5t9HVLceO7EpnsrjH6BC/kyJED+lrsnVgKv+y8ENW6VD6Ktl5llybevAVqpJ6eIZITALyX4+HL3ppKq07FyqYT0whqkbzJSqC7iALxu8TBEXCf8hIe0Do788QlvMvCEWAemQxtmy6IYwcUIFdTWry0wGMNkzH+rmU/tMOdILrQFbxf4bKPNCmly5sU9hLnuzGJDvbBQgSI74mqevSvvEfmXMY99VSXqdqxSqZDiskBaUihbbrMAAQgZrb621CIFnt0aJ12sjxwryY1Fzy0RkRDbI+PvN38uQjooTnpVXVgQCSnQYPTRblRW+Ki4iWr4bHC+JMQ/hOen1LVJRaxZI+2/fI7t67O6HgWGpCIaM0Ym4V/R0GJyyjXbU/q19zkoKjb3girzpuj/YF6LGQ2bkp0efhfJOesfJI94q2WyGIz6/1tEe14Huv5nTmxytcKUPsolLApsW23yw5+8U7it8eTyxekM4nm/pB4Zoj2NjyUSUvkLdbQq/fm+p6AVBVn3VSJZK26dJ444jeh1cYZabeNWTteEAaDwEhqhh+jDkPRqMF4ngXyKwYRsDbdBjQ935yWgzclTg/xHxYbAPD3G7OK8UzV5vweQQ+sVDeTtSxAmxT+fAcWuxmwL0Lq2x9RmdpIg/0KpNm+NiNADsNitj3rS/Knru25w9OG53BRnn9Acimy8kixG+/6z3HEZLexKcP0nyDwaGDwPQsGvLqTXUhFfUfSw7Svf7Mo38NHh/Bc+Q9mm2LMWjVREBgYXO8n3MTwIOzOEKuHLh0OgchvVhaqzsLeGML3Vj5gOQr02heXf6L5HUJvYs6GSDg3TC3viMXQE7xl/ud2GAYMXQZQStJ6Po8tgOG6j8ll/gM0hlXJKkDt8P1oKDy5dzXTlOYknZ9v3zr89LRumgXv+PWYalbGWialrPPDuPDH6QsdUPc6FLWICIR3SufJO0xDa5HAflrLD3XR9De6CqU8xXY+kXup21jC8QLZLMf0fWafdAwpyCSOnodRVGlFJQgwlqXBiC0+xSkNE4XRivH3udBxfx1moc9ikSfdUZSsqmK3xnHD5y44z+ojTOiTXJHgqL0P+0jZLaHIo1z9wVSLmn1khMv5rc7FdHjhq/Zco4RWZ+hf5pGe0frgcdvLswMtjsi3jyYfh6C1l5BuPOQM2uYmdyBK0c55ZkgwgSlp2RNFVWYgXu5aGNNF7uX++Puyz3h3pwUS3hNCTy+fD/nMHGqwFmydImNrI+8728miikyYnQCYxdRpw2aWUn+5DhZCm0ZsiIm4ptsb5YikiVKcea8MtGAlClZfuQkZqnFY1tkavBf39iR2N2QLv9h2aSYVrB9CE24rbCBZFXiGyWLe38lUZuOOSAQaRj/C5TykHohKXOH05pV6LrAcMwaHjZtJcwAYzvOCJiGkoLZQyTfzEz4lIb9rM1YAp9Ox6tCiuLU1oF+fI62fYOzEHnbuKwdfIo15XUmFnC4ggRGMkMHsYeYpPHEsFw1d7uyEgXTJ3TFCowHTGRTtQZsAgerWIrrjeS8LtQbp1RNQqFuJ31BuNbzVthJhRGT3qDqrtsxI5ftdqFfQBvAVNEOScCnpNzcxVvGS8Wtcw1b6YquibHKcM02Bc1vbBJ8xfhenq3lkzyJO4Bqc+gnLKcK6UbLDQHmbmRgUYYQ0HkrJw6A6ucsh6yxBZXf7m/upLxOmkLYdNhCz0ho4VYhTVTpL9hN52FssN3bjSO3HZtVqOI+6jnhWpBDVG8XmlTvEi9kGulzAq6fKAa3vTomLXBD9DqhcdlSj8H1cAMV9LZus5w2SfLfmiwPV3jdim4J9J++MZnQ7amjaSDAwqN5qxil7tVHVjpRpS7ydJR9pCMHDWiytsrHfkrKoAkVIS6QefEv1v0p3c5N7+dXQreCka5+2Wp4vlzNGpaty4MTzQqoSUwLimQDEQTdUc0U3rxx546nb43WaYwm+WHgtfTHCBFJwksKhwv01gXHwaKOkM5LA1XyitcE5n4FyL0j9EsIbcvL0RdKdX3Ri4CRhzgxa0OJOgJiHTv4G+ejVPE3uasKLHwTVSdquY0ssXxu08HBGx3JGuqelfKgPSXpVXcvFBGnjIaT6qrC5DRAJv9ax+luK7c+/L/OAwcoTJ9r9i1wTz/zLT1Bj2v7Mus5Hj4WIAHU6y4QNIIqs3mQVLLD7escHPrcKYXeuKsl+TUppI22WNIehR7T/Cp+cE8W4g8e9WcrdHx73TBA74o5388rRjkqdIJMpCzlU+3BNa3nRLsfoPncFcH5JJBRq3MthC82mQAk8bQcCqusrYlGv9CJbPpTohh0BNxRm3scuyx9tfMwxRVMlPuonUKCd/cw/y5YY+FM0XfxwfOFDfNFKRknynzncabZU0JRRYpGzIwfli4flkqoP3koHqZp1BEmpPJiDx3i4fMAPKJ1d3zk+qaF9uSOcZflp0ceWnfcW5vNcL3JAHNyiKXb1ixzTM1ndqliUegNx9W6WNUJOwI0gh97JYBuUAGgrmU3oety86co8MC0mLRC4mNazvoxgjrFreL4D5krjf2wCXrUR1GAcORBrfm9hc6AH3BB2UUYKD0XvNOq2w0itU2YMKYIyDSifl4kbkXYniCwFwe6N5dHt1LPY8ObxTDACwQ0+Gn6B8I8WU9MZ+/ZqY61T/vBSACzvItCUsvMLn8QDdRxN1QpPbVwV3KUQ6IXk9FyAphFfSmMjeNp2u6XPm23FYmG6JCV/0V4mI2rB/FT/9a5P0w+F6wdFVEC+jk0hpreLPm6dWjZx4GsZXL5eHwPL/D/0g0zNNhcCgWl85aRljNS2PJsGFRHlS7YmIhSi1m7ebttWwO0TiQv26lJDvqdwe/nEJ2cB1kATnQ+hyiVSvcnAyIUaa3hoygjp5RzOfXb2/zHgpgN9XnX6WxXh1KqPDu5UnkTcyL3CN7nxlcZsk43fxoqW9ONy8FC/3iNW8aRt9J6UiypPa+xrS8r0ajtNFSKAweHS61hzW81yZBVlSal7PrL2xo+v7GCKOaQtZeRQtk34Rhx71Nlamw25gbKxs0gK9DcaMaAA8gPMUpxo2oVPAo5o0Eg4vbDWZyHGLj/8M4lduxxC05gYmg0OgGdf4xJxSeBKEYr+M5lIuy4QYRiYBP3BZAFpGdQBTgIjtSAVBs/tI2RtrC3Rwt3L3b2lCXUuU/Y8iqSc3XnfvOEmITJBM6EM/C56UUhit+8Z/8ngnO78JCDqSsNdZlm+d+IS1CdAvPgJmFEKJCIMnGC6qhs5lC82WmneBMBV2qlK2WF5eQTmqmzy1QUgWQ/o0eIhRxY9Dcc7GbHJxEI7mrcFtGhFEn77uakDmsfUsnwWrbkfO9hNOMRvtsxyUSZhB6YL2PihHVNNmafbLcQPYEXKtUtKUSGj0Mte+LfeCOAzi8bf75c+ve3saVG8QMYPUzEZ23H/g7dv/i5RXHckjpSW3HeiFVhDw8ZXjAqHrusqZxFrN3g6JdcpPHzpdtcNhCNnBXNQPTYV3dTa3VdqM1uvtTn5LUc+8mCsg2XX3dHU30+PfhV93UfyTMBCajmlzjguGv5dNJbkMfD6KhXqwbz9x1FiLtwMq4pnNHQGcf4zqd84zNjsSCAVbi/rE1mybT85Qo1sQIxeVJfcNnJ860YjeoD+tCz7w+AgyOYl/SU/cdk5xZjIJ9Ut1DSFJQnK1i+GbteDfsPh7ty+Cswfvnr4qW01mVfAfv/epeNPZWJX2qIC2qGX1PHF4C4x7IK/6OFC4GvhojTCoG4Uo1EkM1tymKvu+XlGk+9liHt2DMibFrKPUwlErw9ioiQc8hC81PC7Snq1Fws0N3EFyUaYXgOI42+5FT767Ial8AB11ogVMoCjSpx9SxUdig0h6Ams1vKAbkATKbmpMN29Ns2x+/pGIpAMIayC0+e+0Uflm3vrRzupHJyYHt2xlmniHfsBl2AzTw5q90qux2kDDdBUD0I0eZihP9JwXk4iwGIuVTfLUD/7YyUT/q0rmWMbQmmGlSuu2359j/WwfCvYU5VOM4Oumog/JspYLv5ZaIzbyDtxCoPixZuq0aWJ16P7bUm6C+bGUMPZdQgp6kiJWDtBT49dpUazrVr3a+Zh+rXhsaJCDD6CIOHcKFZL86Pv+gCyfF3V4qFHW45DhVJjI0pKQoFxoBlYGG5yHh5PCexHvdGVnPSHFAu5hC+95J3HCVOU05eDsBF9rakk/AB+y3s48rd74w2bI0e6h+j9F3njCSuMBIi2qnQFgXO4J8X7w0odP0Ymo3oH2GqGPiNQ5Fndn6IZU4xcqxvxCwUzQ4kUCAemGywHCPGBkyHDuafp4Z+MgqHwXPicjPBvvvMX+t/n2ghdQUIDLZneO6wsnENhpuKEIU0mi0jG/SIpTbi3KdmYmaVbgj24eygDa+cPHp+fkS1RMZjfboNiHiGekS3QhP07UcBkPZZGZlX0aiP6cDc2BRkkM19vNUy1aIp21bnNURQ11PXA1br1cKHJ9CCsbRyMXRY8co5XLsNY98uRT7jjGAQH9urdpdsOv/nYKq6+PhImu6dvHZ4r2LVpVxHRb2UTNJ9v+Z0E1RWbs2yqFRWZrURa++Omxen88zYrtFhkrWwX9Ez5VqJnimOaysP5i4VKbVfHpR8g/xdbuzHZSmTGUZLfT+P57iMWTP30XKgz3/9INiWEjwL6q7ydBZYTIJerL3M3bh7xJSN/GIfobhZJeCXGD3bfAMf5VtLUOeLljbpwz1EGC7h9uHaODZdzENaS5b55o03GuTYuPz7BfngGyQROEE9kkntL8z7Zl2vuYAhImHKpNh5tclGrFDPf29C1rgbfz0dwAOHS96FbxnCQNtOZ5X7H1iQ8JSOg498haIpumcuzyRnPcQyl7rcu0q64am81rm8i1V8Xh8dnd8qVwyENmFWxwt99wauGPMyoiAVy/Vg5uvIza3s6w/KEKU9HYGBJSBhWd6juaw/TapchQbzEWKoPR/nwkdSGKl+DoLP8UPX5q5CG+BVHClUEyJWxDNNA8NbnJsWljn5JV+4AAugUn+0ahviYgTtF9fyPoAcBWLiGmKAGYMcuTs769J0hg6ANgbygYh+JKGzto4FpF59ryMTOrlB7WJfcLMPF4b/sjQTkf1LsXhroNFZaCJJLVvWuE5f5fi2BB8g5krArkxq24msQ3miAiHDpNOz+GxIWgKJ1mc0bkfMuwHBboAmAFt+CvthnHcdk5yVk7OuOQhE28oAtfnlcal2b7wkl1V+TIOkGhWoAYMpnokNYWBf4yd+Xf1iyFC8aBbFrop3jKOhZFKdit23R6dr/EZ5BiHXG7XgThvVXcbOS1ukHFrxw0trxv6ewAHzw28DNIOZnDk/+Cf/jCwVHnR0J62ZF+MF0XvY01c3iGeATYi4V+pmUGglkL0K+AsY6GIPAaM7RmLeKdj5J7ztatR0YIPaQZ4yW5MC5tJyuw/CEN812THcdMxBAD3nJmJ/lFeH1MeWDXUSedUmtCKH+QW89c+TOFP8TmaKeSHDAevwOzfIcle/o/9zyHVzf0zJt1n4LBgnEAMz0iOwCUaHZPT9iZ7RH4sb216QIMeC8DcqgJOE2cUfZYwC2gtX0U4LHt0PwGwAmPZSWXSdRRNdlIOKRnNyfvDG89BaLE/yOmVKDlHQ+6KmNvn9HAvxxx7HR2ZbGiBgmJiMzIX2/q2r5SHS0wAU58A057BWh/rAIPwW19/CUOhuIzmM0IhrKxbBpd6DsvONu8dL+yW3oYZYyUrcha2u+LjquNDxuYlHgDt2iSY8H74IqpM+4JWFJV2hKewQmqH5hDJPrU/qxj1ioeJicusTrFk+rMebnfADYJcYMORSbLxo6CGzBfkmfNqWn+V0FJ1qU0bZBK3InPJAjqco+hMPDgyuQusgDuTpKCMni3uH8VdzERv7Dbcyx+qjg3P31e1w+4Xm+GsYoAEWXFxFTWNwRDu/gayle0IlnkNmj1Oz3P502DAsYiqrsDEQ5bd+GadKqWhuGoo2AcU+KlQ5eTLjCujZhg6zwjgxYK7WyJQPbKSi4WGZ79Iy+/AhTJq5lhoFEjhJZpTJLbGpTBjqa6+2UzYSAjfOzPJstDhFAsl/XE1TW7qpU5ZzSdNtnqEZXJlI0q86M3kooQUSwpdZwTwS3GoGX10tbUjekNKVNAYY6ZUwG8WFfhwdfPy2tF2FPJzmb7MG/8JYb8YOrEdSHLHBFlLu3txq8n+sz1DStlpCts1ZclqUH/SvuKxRGzt9Ult7I9hjZvn6RibRngtB7w42zD7rfN2RqLqex7MEmwn7viHcMUtVdO7+BDWwHI8E4cofsIGQvZwEFO3vUdsgNZm9vY6UXjN/+6BtrgZuic0tYETPLZO43xqxt4maAeg0noOJMlSdI+Bddfje7T3VkORzRTiZcACiUKCzn2Mqyd8BGNAlud//MJdFoQKAen9YLuHcMpSrFqI2hkvXYRnX6TIwNuiiQ6iSjyXi0VkUKGiBgwGu6fQ1tsZYHWFhSLScmiGoyUMsKba+8YF87wXhppig0wljoYEoEvr6OwMexGzzegy6QKXT1Wl62Q7ke1liw06V1xaaHMiXNjb3jwrgKADrcmuNWxs0WGzyDp02fKk2/kk7/RCY729Sl+rzyUbofCy709ixa7Lij4lxkEcSE7pysC5n/ATP8YIscTnKQEiKpSG1FBDGP/2zcSM9l6EZJonYj1LQIKAApD1jZbGS80nQWQR43ZrLDLCPMrh4GTktfYxgSIw3/eUDHogbpelJ4Bz3xPbUFT9ZrWDk7FrtO7DtQNK+/cNXcHw+lIFRVi2a7g6/iHYDTq1RGOBU3orYlTgU7IeID4MK3ECMDeHYgF3aKf8J5iUS8p3fMgkxw5cFhSychkVHDfFKlp6CEg97ZZ5VdINiB28n4NYK9OgBshO/bqHURZEa4sUy9k2wZLjmW5ScDpZoC8nVUCHySIKcCeLKjg/N9d2/zBrlo7vvxuY4akI3SlgNYFFmoIN8NjyyzV+CfudxENM8FqktR/ScCR/l8tBzmm60FH6Afic0wyk8AAAAFarwr5WARKxuNEUYBW0LifqYE0+ZybkoguXGTTJQiXp2p3U/aWLZ60tXBN54rWVjahGrku3SdWWL25W9t2RWySUautN8WLKvPW6+ldfAvJZmMDk02W4dAcOCgHDd+WIbUZ9mOr4gySMdlSt77jgZfl78UObTUMCdJHcuTz9Em9DtAA9gtSIhR66Bqa/lrAX2rxP+TlYA6lWP3Mgv8jCdsFX9GdufNGazFgQiFt+ecBHeEHNXrc63/Cx/cFYzbSfXvnhUpkPpH+B5R0eg3+nDxCyL6rgUqhC5nSf7T9VxyFrSIIO81L6Q9KZtx/YRqeRJQA4tAq1O8qnKyfj/LPawok1gyUXjnOC6QGpjyQtOONDRkKFozc946jZjzYra1qGCN0UqyrrSFvjI+OGaceQWUUfcTWfJRcNYAy2Ee0ZVGG5ck9sq6dCDvjC1DoAFGhFjsLNlceHL6QQhhIa8IZdWHJXfY3gKqi3KlTTojaho8Ai8KJTw/jdYiiPdgBHnLl9Kr2Vd5KyvaapuWTQ2hQqhqXjg93wgEB39wjvwqAJgLSMhT1Q4wctMWtpX52UF/AL1GBTioeR9s2/Z+NuSThJnLYby1cMwCf6fXAvAt2vmvs0+3NHaLtvQ0mQt7p4s6c8DX4Xr7f23oY2OTe+B0DxRAiRDtqpFSbEz5aBum7rQ8hM0JXaI6bNUHKaLPTX+EDU3JGPj+k0TVaCumc28iQY7kN6lsv7DCHS4Px1fJsBrxL4uhCCa55vsEC9qJddrpW/WDlVr1PFeHQACvFpL/ZR1F2eTIGScmoUQF3Tt6135bdlAmY1Zj88be6VXFT38MZcZLYhrCNTOqi43QsbSTUZvxRPRmXSZGyQSXxPm0LbdTiu9HIjNfYRV1/NuoY2a99mOF+RWDLu6yQSebTUIwirhuRycIuR9AkbCLQxnLAV4i+0pVemT7qbT2YXooKzibQ+8GHRZl/LEIo4yZBWyVJgPGWeK8kuItf9znhqvxjzaWglKLN2Bpt8LAJ/klcL2PxQn4ZPwpAlOCP+4QLzSRhi/voonPIQlxmota21X0Qjh3jlcxgOOuyfHIg2T+Pl42yD6wITl+dK9ps07QjlzKkNQY6HXFxwGlqR/Hale10LAHJf9v5sh8ShRuKoZR+rflJuuvBTW0fhM67Bhgd0Uvq1n9l6YrskGTG+eHjuaSU4AARLJcb94a5mPUbFtuU160yjJDcnsLyt5rHm09W2r4OAq8UipHORSW3H4PNtP8LjexCrecoE35pK+MY9cIh0TinH6CkQTSeTMw14qWMYOfUjoX7GAEWvnb+iQx0GN20OCgCJF4vK0FlxXDppQa/cpZuJQOKQOlkpQHOpoaIqd6rMLKZGSZxEVR4TnB2UVOmVB7jBIHPNRBJhClrdR9RgHe2vXEYkGIpqOlBFdWp53/m0I3QMA+657UEjNcT6s+J+zvwoWVVhm48HwosFVwjOO3ji8Ymux5V+n9yy1QNHjXmMSbA/LwTv1G+zsOt2/t7jJbjQFuU91extY127XAPksotSsZ06JxiwFJ2IBHZogBFY7cGfCVbWv4Kti85KtVvfEop1Sb+qz1g+LqvQLWO7GeMaz3Y/c3MR46xo9L+7+i/Myw9UvnlGo6Q1NoFyjuiqpY9K9/MU+jFCa0U/5/jdDBywL6V8tjp2ZmIVJtA7yMRLm5FPSrhR2lRen64NM/PGQF1cQ1xgWk+VQf24vwaLciSINSZ2+JoyimfZkAb2UHW4P4BTGw86ryHLa8um4byWghPfXQGHbIPtQse0//HyEjEYRUT1aJm77GTwMdvENN54/LxAAxMS4nYi/VbiVCQoiXZ/TAIznD5w/QeFD7qxx92KTtlxkl5Nz5aU3pxofvmqYrb341soOUVeGLy8QYKGBcHLumbUGgzz/2+KukqpQ+/k6+M5R3Cz/IpxTUO37498ssvQVwt1/I2LMWRDZPtJpZe4Xrsrd4s9jWVQaE2a7USrRWnlp6cqX4l9AbVYveGLc6vh2/stdCyzis7gRs8WtBaXOHf8KS4DMfXfU6tRCaKuf1wGQ21Qs+pGM8iRpuXPEeL0gRoCm83QvpAN1ijpESUoFKvEQ2GcV4srfW8SAmr2JYbar0BUiZZUIlfQEa+hNRyWKiriS0F+mzvenEamRw7DqNkuU5NtQIubvnvE2XjaQmwVDEfBhHdn3ThhsVostNw0T83PUC7HxLt5HJ3OUXwHM1XeHZrhuF40XIzgdE7v9eXDDYkFBR858T0GsqziV+v8kJ99CtbVikYjtzcqzuxg5kvbymVMtKAWMB6lFEJU5tEHWytvJuJqT4g0449YPY3T77m6CdHjXitAMaNb1WClb/Ie7pbZLflAjIUkk9Lm8U16bhGFMl9s+xLK165Pcqk759gURGLCZbAw9ujSMMeYe8/U+hW2X+Fb/RPsXhrxTTuj1bjV4LEBEqmjSzwBBIE/sx3wYXl21E3pWKNfn6BR3Niyb8q3Vpp8/fUFrynD/symOBnKXLOPgXTEVcQfRpZw1NAKvlT50QHfqbYe06vYKZQaQSRq/LnOWtWECO5PsXyRoOYgtF2Ygi2LpPkPfGkMm60PK/Q6HPhxor7+iXIuiV8wzkTBm6wzQNAFzjVQN5KE7KUsGm2o9mpcAPjvG8Ew+uDFkd+rz/ZiQ4V4P+jBwvi9a4Y9v8Lo328XNpqqrjpHPhIlPgFC5KcjzBVCHwYOdpiG66fBqrhxm3D16hMFP7lge54ijUszv5JK6jHLRnRLs6WTL4w4eu5SjAd7L5sYF7hFvHbcAs+JGRFr+IRmGv+5kM2A9Z83zL4As5vlgZtnoGNYX9FiWVBRl6ESYhF05ABXLD2AU8SnrQkmMTECM1Vr2mHyy8AYE6dpIKy1bPPQ2Sh25BFtrNP9q7BEEoHcka5ltxhP7PRCLk+FLqTS5VfSggRR3rXEskN3tUmaitwb/MHUsXvLsez0Aorba+vqNVLjBerawxjfAfdpcHFyIxWLT5XwMB/1GJkTVHB7K19z3qYmYtmx9IfuP/lzX/3BeqsVwwsZawD0Qtb6JyCEVOgsYefuwV6yZyXPMrF4KkIeij88EmmxkFM768DKy2PS7/ngu01SImAwslZlyMJeFfcB0BPWpEJ0G1gcJw/NBSNrl6rW2F1I8dVDF/HBYqYGBjgPeCCmOPP1h8vVtkGHjajdJuUNCL8+gtzyTlTGr2jQflBJ4hq+Bm64YIGOwETAsFOwYIBFCYYTf53F2Yyhc+boYldojyaw8IUX4Xh24Q/xS15hBPPk5nNeFzZyyRsGbSZMTGkzORsFOzH+TKoEs8mNoCIKNRuQRtiXfjf9K8JWtDpts2jJ+cO4tL3qFpE2nvci3VsePDKcNFXkALd1C3EDl/ZqKcA9gRLExKEM1hRrcBtZe7lm2K9HWCaCTv9anCNMgPpdl4Kl4WQtk7imOHakvcdk+fiHvTvKvGxQrEPyWYfopPywoD+DNpfLx2rWpXKVvhxj8TSOo6hsA10MrigSPIvpRFfw7RJpUimma8iHYk3O+I64Dm74jl7nDd586pzRFwlS4zFPRhjryLTCFI41X4V9vS6WqKHdSfziFYlKk5uOrt/j/s62B2Nq2nOeLD8czThfT7J5Od0wrIEwLenMgLLnaJnvURxkJbQajBujQeLtWpah+I+yVWcQ3AyGDpkKI2p9+kKHxMqdAAk/h1P5gEIiY3QKIyjfKuVoPYqOBKfd/Z3rTm3ZZSbX/LkcelAqJi9x8ax5IBTYISEomf4W3zYNgHBW/+H1SLRbFUDZdAFqnIbcV/dR6KyF6Z/K+dd+1VvWnK6NChVQcsfPEWpsPyq0cGBU0dtiCM1UiWgaMmVCBED9gZUh6glva9u/TGxPdk6v7OZi4oPG5jX7orGUERW5OnX4WczCQ4JCu4KD+jUz7xUBOuDd1pU14o3tjJBmQFzoJ2SkrnZez02fVvla0wkRsgHETEzll76NlhbGVuVdiVNDwKkOWr/Bdu9EfghDjW/Dl0z7VbdMUGxYdUmP8Jr9x1EwqRoHGCrXODlfeBGU/Huhj2/WlAx2Zy7DsrPZHA44vQFTLp6aMISp5FIMibWKpUdZBWyOp9f3rMl4NEPgxU/9P3tgIaUJKYFcmGX69kaYfvtdTAgffLzFLMAE7wRC4qzrPJFQ4uCoxd6Ya1keWIdZd2eygnymT/lcWMRKxfYvtjxi+nw+DddIY9Qved9qlHwPvrUqD0QGk08TKGLhKPNj7Amvm9YiN61V9EaQIX9MrQZmiHDlaIFOPjDv4I3iuq64pOhjR0kO1iXS4zun8ncuMJtojxIwZegNi+cCHcpORZYOMIlUg9Nnd1zBdXxqBZApHjn7FZlBKSLEt87vkCeDKrmmBxDAZ0eTZJVdvbZuTOsJZcHKzKugq56HCZSbZEx9SmrY7771lzfIse+9W7Xi3mO29OVLKk1h23E1osME6LaxJwdHNQhIo4D9fdX/rTqbozyYdtR+c2BFwpiZ/Jw99EvVcj/rkG8kML5tfX29njOaaJ+8JJBySw35xAfOxADiu2iXNTiftR6EULg64fCwl9cEZpxHMKQVSn+Wc6i5C71yAOScPohrlOXg+SwcRvGfD2xzHGF/8nm09EOHUo6f3YpXVmmVxy6vm0q8goPNHOfi0YaPuIA1MCQLiB2hOxNqBdPBLBTXlYtF9VJQNT5O4Kw7uFgJcLnuQSPsAgsTDw7ri3FuLwiZUXqZx6GFHdSB1e1Sh+LE9ud81uYuvka+Bj3ND+O2pvTUdtBZ+Ko4aevImDNjeHtqNYX/ByHyQ0UbWDSsVlnYjMnh2yy96aAGavbfmXdRWkVLDhQ6cZGmUwRm4riu8trkFrsrm+EHmXWgAX8hUFZ+Gpv+vUUzS3yjBWerB8Lrt8qZTu9R5PymqG2J37udMUJNAxwIif8J9FfKCMqqSF+wpd0KwDNB/agm3Wo3a9ahzmW2VH/kPNPJRRQb23UOxXN9oUmLri5XhL3WzalZ9NIMls7yhr1L4vPaXKRal+8UvQcrkslg/eT+NdTGQ4oxkRueP4/wc/a0gw7Pzhq4XUkq3QTd2sDsaYZH8RlSIBmQsxf7hd8LfEds2wR0dP/ylaS4Zz1G5vAZPrtef4KH8sj6r5HhAVq1uxPhUNFnl9dfvsKDyqLA0AaOYpjFbfbjbTFhhp47TrFxdFEdWsEPLGpJkMBJcOjuGYJDMXV7tVedASZO7HGbwXAMOOkgJrVHrvj4b13fOJ6J1j09CVKVcJO/f8pcagfaNY9Gk8zxuddkANFp5Lo8GL2Ql3QY4qpMCDaGxJKMP0TE7ty4YJC9QtRDdXDtT81fyUV2//LYQoXSGkZ3kTATgOAkl4vUoriM40DDJWkgR2OtUzgjg7fh6iGwXLih5/FQW2f7hgRbCeRan8foHpP50gyxUO8xK9khi9jIk7ellqVnEBEDcGJOWABRjcmiy4lSnZKh3qGCO3v36UjRG85jgZkEmRjgGrjeqKB417lTI1ftf418nqXTPC9mnnWtRPISxk700Un2gBb2pTKHpB/mKv9avZii4rSxYSIWJdcwNpSYIT806WfVGcXvZXFunegos1kMwNaE3RrbAqJ8qv0sXvQLp3IvgdaA93Za9MCY6gb4+cDzmByJAWYqVDinmhmk/L++ghHWCzeiOypZ02MtNjp1UERR2k+zg0Aff19DMwa6Eb7w7U+wEHtcuxoqmxaHGPa4eGN/FbHYOhlqgADaB7MoKKgTa+D98it6WkfMP2Db26ETkNQyM2dkTm1QRg93Qfz4wovZ634m11qt7wNAyTu9fqNO/919u5yil2pjCGi17YrkmnA4esvdPvCgCsWVbRz1O3icOR8Nz/RHc4r372jDF0I3vTiu4PgJSc7fms5fF92aPsyu/IgVIYV0ldZtU18haHdVojJqzokoUq8N4h1usMeQ+wppJACAFCMleHt8LAeWzOuiC+Aj4e/pd+2E0PvtyeKYJGrtX4Tc8Vm6O97yVwwSh3usdHhieZxwnP8ZoGmv3Ra5NL3jcZhEJ57fhcUE1n2t38Hf8PUlBPml1cLDk5owjwvq3Nh1l1pAX/oA46Yl1bjm+yoA0BlwqhqpQTSNOz3NOt6GhLykcrSFpMf8qR4CpDuiKvtezvSpTLMNQL2sec+d+9y6qUbzHMOyXwT6dWFt9QrZ9CZ0vpdQ1EvXrfctjJL5v+tK8wflEkdCPU6IkiIPBw3/v38xj9pQpbyEiyB+WNMKzFBcHxjRL1rzQWIIin14cLFk4pB5DvsxW37LYnaFWNM/qGm5cToQ0QnF2PudpehKomdJnbjHxJNLsh4dxNRhHdDaN3G7c0OvtNTAhoIBJHvbgBGEBLMtlbV9r464IRp7IJ9CQJKAEZOj5xJo9mE9LGGnBO9Otgg1FovXudB5YIQzaTMTFO8yDxp7dZeEBo27KBDYt9arrO7ncFbt2YzfUXI475Ei3hWLvUSjzDmDIXygaCaZcEt58crsGszJ0kRsKvGdmssXpsfPEbbaDoJ0xSGSpaB4B8ncmpkfgHhudZff2JeE5R6eOorpgyG2GtL2opkKd0vHOiUf+/HhPNtzJbmlkcvGlZoMPeFwsj6lKag7C41GG5Hn50OoWKQmGuHuyvXSBFPvVHdv65KtDjozeC3CdHnEAwqoAAE9d5DDMazyuRT7+ZvcKsLZy+1BJr8x2KJ2LJOKm4UU29w+k36TPd5Jsu1+FYtmWzp12FvJQ/yLnN0jjIQfH1JuMFXPzeRvOTTVU0WAY7a0hxuA7EEXxWW+1FxXizx3KYnc2rGQRMicq167MzITjq8tL0OHqoSNwK/Dmfuioj8uM90SCjUqpjHFIJViiR0k1r4onnih8X1zud5RBlo3UdfsySa08EHLf0SQ4o0WexSpsIMv6Tbqos1a96NXLLsy1lFhDvmqedTtxR2/T8vfwh3ceGIsXH2TDjwtqJRzJmAJz+pKuTvx72xSxQr+zQyc4q2L8wIO2NCs/cyqdSUk/YWcxt0J6WQgeikU0I1njooWlJdxoh0KnLNjQ5RiDJAKApXk9m1lNHxm1do2BiT7q0RJNDTgiX62zXEnt8tg5cH8rhhyG1WeZ39ZTpHZlvYpyTAarZPySzkdP03Bwk3a82gc3MiNLSMbVTY8TzaxDIytNJC5idhy+HSsMokD5DLfzhFh3K9RKoc+IGCGwwkv+ec+t7CSIXNIZ65udMZ6dN2kpDo8RpjFTvRSlH2jib7AeakFahaEYJZ6lOD3VxxtEXw6r/fIqx+EYN5lzYFnVgafziKt/i4dhz+iyLZzT/Vgk3gPpjMD51h49g4etPbqvky9ZfBEV1qfn2PIlvcKlJLjR85nurlqoZpN0YrhkY04OKlcis/Rj9mMlLOe6sfTfNeVxaG0QKGLr/MSrSu0GHiI9z9XPfiBnfldQ2DusKTdmGHnWaCSzCmWGzJZz5BKExQtsaR2rp5ysGMXRRYmJBAHYaXp4HNgookLCtTn9e+Czbo57+V8IlE0OCc4QdYGDUYR2G448GLKQPqkl6AYGB7DfcQsLfcvsvbrnpxTqTNt44fWjrpe9OZVHH9WNPVQ8ny07+8pojf7fK+3S5oT08D2pKu37fyncvuUM2CnJe2iNFeC6+Qx/ZQzoUikN5r0IknpEbj4dKOymt+FydchVJNiiBFwq6QT/1QY8Q7R6GWrC2SR41LYY6uXO9ppaTsEV0qP7YhJfZL1r6wW5Lg4n+CZTVUXyUZpqetTGB+FHLgRlkb2DwkDEYASrxaH2jSaUxEfj7StbWQ0Ecz9zXP+sNmhSn1W6d64F9zuR7eHl4cdYJTWbAN98paPQmTY9/KNDIo8RVYc8rXZc+xFTEla75a3521B2werX/v5EkO+pqgWrkR1tj24unnF+nn4Efa9utPN03aVu14AlQGEgXYLUvEbW5JkqCyPJwa3Qq02/jAI5YbWL2gittP2CnKufnax0WQgwsOoeEL8vV7I5sfRrpXpFq5Z5dUSALGaVcYlenTqopfsUKFbx+7gizdwWOUUbKhXFdp7hBqsCkntIJrlAis4Y2+UqctSP1qYqPJxRrW9Tcp2hYvwPWJCnuVOgxyB2gtbemI61BRKD4gDjvFHBJmjXgNUEgQNKksOnLJd6XTR5SYcHwMy/m4+/7bEIBCAHyaMnQnwutORkUgrtdCNcz8GwnUO7oPnGAzCzDp5BpRk9aQMIci0CxD2wHFN6+KLMgkQ3MQnK00LeQycHSK7TxwwyN0MaJESAjl9av1law7kfFPIeU2FDqTND2lCzOJawYRphP1tGoO1N87mMczI3hAfE6+PoTvCwzMw+FFXDixIUzu4VXyx4rN+jiEoVcaEOR4ejVncJceSh8ogt1Hvwi3+r6k5Zr1P+hY86uGwhczeR9F8hiyj+xUJgh5jIkhiHWY7Xu79G8GtI+GWfCsdAGJj52RUpE6ML37hGQ7sw+9FukidNua2ReYixu5v1LBdeyDwYh2FjDia3+UygeBoh5u/SxwEz/+fRXx2b1UqxWPQdbcbNoivZzFrXs1TZMfLTZJUsy7vsEifN/wsq3Hq72LRPt3JXlc+Nn2UFrYk0sRZMRQ2sGF5Q06/yBzsRiHB+A4zsfmdjbQKUa1hIO+drkxm7tv6oYCzYDXOydBB0bdZZAM/uPTP6f/nY+LT2aY3mBdMESds+qbs563pWADPThaySz3Cb1i75+2X1IcJuWhiuVgX3OEZYSdGX7f+kJU323+DSDn/FchehnXbuXhr1VC/7CbgbUznDuScWJE3jXXNcLxAhSO67C3gy8s+tIBTpWp7pd7NCkB+igk+Y3QAx21dFoe1/8+n/AY/zjfz/5vrsS5SywM53TRIhYDttXQ7qjLHoIBBdwxGhBcIg2rRPFllZ5ADn3/ywEfEsCQCIRKgFZFdOT76SnlPf58DQt40iSr4cz1HpDbfmST1WpUPBL/rSldsYmqQg4lDki4PDg3AAed4gM/PAkvOdJbLAKcM1w60/RXBYA9U46ZKYTESjfZrE1hsyIwMd14AsKxYSbyyLmU4NmJMUKHGRsprQkK2XptoU/v4PCLoKqSbumLgHZsOnfBJwkBWCgMZJPJYenqsMdfKj3qQki/XCg2QG0spUjwDBeBmtLJgd/Tg6n4xkBIDWQy+/lDGpnEq/AlEmJ7n/P2CwB5JuDQloXw9Hl+J1YVZefwBRRlVvQ8hTBRdHqQRRInAAAAA==" alt="Golden Fortune">
+        </div>
+        <div class="product-details">
+            <h3>Golden Fortune Grand Stand</h3>
+            <div class="rating-box">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <span class="review-count">(21 reviews)</span>
+            </div>
+            <p class="product-info-text">Ultra-premium twin layered stand overflowing with corporate orchids and premium foliage.</p>
+            <div class="price-action-row">
+                <span class="shop-price">RM 295.00</span>
+                <a href="https://wa.me/60105305554" target="_blank" class="order-btn" title="Order via WhatsApp"><i class="fas fa-shopping-bag"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-card" data-category="openings" data-price="220.00">
+        <div class="image-container">
+            <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?q=80&w=600" alt="Vibrant Business">
+        </div>
+        <div class="product-details">
+            <h3>Vibrant Venture Basket</h3>
+            <div class="rating-box">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                </div>
+                <span class="review-count">(11 reviews)</span>
+            </div>
+            <p class="product-info-text">An artisanal floor basket overflowing with yellow gerberas and seasonal corporate greens.</p>
+            <div class="price-action-row">
+                <span class="shop-price">RM 220.00</span>
+                <a href="https://wa.me/60105305554" target="_blank" class="order-btn" title="Order via WhatsApp"><i class="fas fa-shopping-bag"></i></a>
+            </div>
+        </div>
+    </div>
+
+</div>
+    </main>
+
+    <footer>
+        <p>© 2026 Kawaii Flower & Gift | All Rights Reserved.</p>
+    </footer>
+
+
+
+    <script>
+        // Elements ලබා ගැනීම
+        const searchInput = document.getElementById('search-input');
+        const categorySelect = document.getElementById('category-select');
+        const priceRange = document.getElementById('price-range');
+        const priceDisplay = document.getElementById('price-display');
+        const productCards = document.querySelectorAll('.product-card');
+
+        // Combined Filter Function
+        function filterProducts() {
+            const searchText = searchInput.value.toLowerCase().trim();
+            const selectedCategory = categorySelect.value;
+            const maxPrice = parseFloat(priceRange.value);
+
+            // Slider එකේ අගය වෙනස් වන විට Screen එකේ සජීවීව පෙන්වීම
+            priceDisplay.textContent = `RM ${maxPrice}`;
+
+            productCards.forEach(card => {
+                // data attributes සහ title එක නිවැරදිව කියවා ගැනීම
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const category = card.getAttribute('data-category');
+                // price එකේ text එකක් තිබුණොත් parseFloat හරියට වෙන්න strip කරනවා
+                const price = parseFloat(card.getAttribute('data-price'));
+
+                // 1. Search එකට ගැලපෙනවාද? (හිස් නම් true)
+                const matchesSearch = title.includes(searchText);
+
+                // 2. Category එකට ගැලපෙනවාද? (All නම් true)
+                const matchesCategory = (selectedCategory === 'all' || category === selectedCategory);
+
+                // 3. මිල ගණන් වලට ගැලපෙනවාද?
+                const matchesPrice = (price <= maxPrice);
+
+                // සියලුම කොන්දේසි 3ම එකවර සපුරාලන්නේ නම් පමණක් පෙන්වන්න
+                if (matchesSearch && matchesCategory && matchesPrice) {
+                    card.classList.remove('hide');
+                    // CSS animation එක ලස්සනට වැඩ කරන්න display block/flex බව තහවුරු කිරීම
+                    card.style.display = "flex";
+                } else {
+                    card.classList.add('hide');
+                    // ක්ෂණිකව layout එකෙන් ඉවත් කිරීම
+                    card.style.display = "none";
+                }
+            });
+        }
+
+        // Slider එක හෝ අනෙක් ඉන්පුට්ස් වෙනස් වන සෑම විටම filterProducts run කිරීම
+        searchInput.addEventListener('input', filterProducts);
+        categorySelect.addEventListener('change', filterProducts);
+        priceRange.addEventListener('input', filterProducts);
+
+        // පිටුව මුලින්ම ලෝඩ් වෙද්දී filter එක එක පාරක් රන් කරලා තියාගන්න
+        filterProducts();
+    </script>
+
+
+</body>
+
+</html>
